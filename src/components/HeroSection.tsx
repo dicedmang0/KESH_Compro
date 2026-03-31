@@ -36,10 +36,10 @@ export default function HeroSection() {
       {/* Tombol CTA */}
       <div className="mt-8">
         <a
-          href="#contact"
+          href="https://app.kesh.co.id/"
           className="inline-flex items-center gap-2 bg-[#004833] text-white px-6 py-3 rounded-full hover:bg-[#046E4D] transition-all"
         >
-          Hubungi Kami
+          Daftar Sekarang
           <span className="text-lg">→</span>
         </a>
       </div>

@@ -81,7 +81,7 @@ export default function ContactSection() {
               </div>
               <div>
                 <p className="font-semibold mb-1">Telepon</p>
-                <p className="text-gray-200 text-[12px]">+62</p>
+                <p className="text-gray-200 text-[12px]"> +62 819 2886 2316</p>
               </div>
             </div>
           </div>
