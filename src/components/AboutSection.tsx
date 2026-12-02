@@ -1,32 +1,25 @@
 import { FiTarget } from "react-icons/fi";
+import type { SiteCopy } from "@/content";
 
-export default function AboutSection() {
+export default function AboutSection({ copy }: { copy: SiteCopy }) {
+  const { about, nav } = copy;
+
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="shell about-layout">
         <div>
-          <h2 id="about-title" className="section-label">Tentang Kami</h2>
+          <h2 id="about-title" className="section-label">{nav.about}</h2>
           <p className="section-title about-title">
-            Membangun jembatan keuangan untuk <em>masyarakat Indonesia</em>
+            {about.tagline} <em>{about.accent}</em>
           </p>
         </div>
         <article className="mission">
           <div className="mission-heading">
             <span className="icon-box"><FiTarget aria-hidden="true" /></span>
-            <h3>Misi Kami</h3>
+            <h3>{about.missionTitle}</h3>
           </div>
-          <p>
-            KESH Indonesia berkomitmen menghadirkan layanan keuangan yang inklusif,
-            mudah diakses, dan terpercaya bagi seluruh lapisan masyarakat di
-            Daerah Istimewa Yogyakarta.
-          </p>
-          <p>
-            KESH Indonesia hadir sebagai solusi keuangan lokal yang membantu
-            masyarakat melakukan transfer dana tanpa kerumitan sistem perbankan
-            tradisional. Kami fokus membangun jaringan yang kuat bersama komunitas,
-            koperasi, dan pelaku UMKM agar layanan kami benar-benar bermanfaat
-            bagi ekonomi daerah.
-          </p>
+          <p>{about.commitment}</p>
+          <p>{about.community}</p>
         </article>
       </div>
     </section>

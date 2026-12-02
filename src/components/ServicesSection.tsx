@@ -1,25 +1,18 @@
 import { FiRepeat, FiShoppingBag } from "react-icons/fi";
+import type { SiteCopy } from "@/content";
 
-const services = [
-  {
-    title: "Transfer Domestik",
-    description: "Kirim dan terima dana antar wilayah di seluruh Indonesia dengan mudah, cepat, dan biaya terjangkau.",
-    icon: FiRepeat,
-  },
-  {
-    title: "Dukungan UMKM",
-    description: "Solusi pembayaran khusus untuk UMKM dan koperasi, membantu transaksi bisnis dengan sistem yang fleksibel dan mudah dipahami.",
-    icon: FiShoppingBag,
-  },
-];
+export default function ServicesSection({ copy }: { copy: SiteCopy["services"] }) {
+  const services = [
+    { ...copy.domestic, icon: FiRepeat },
+    { ...copy.business, icon: FiShoppingBag },
+  ];
 
-export default function ServicesSection() {
   return (
     <section id="services" className="section services" aria-labelledby="services-title">
       <div className="shell">
         <div className="section-heading">
-          <h2 id="services-title" className="section-title">Layanan Kami</h2>
-          <p>Transfer dana tanpa sistem perbankan tradisional</p>
+          <h2 id="services-title" className="section-title">{copy.title}</h2>
+          <p>{copy.description}</p>
         </div>
         <div className="service-grid">
           {services.map(({ title, description, icon: Icon }) => (
