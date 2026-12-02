@@ -1,24 +1,26 @@
-import './globals.css';
-import { Inter } from "next/font/google";
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const manrope = localFont({
+  src: "./fonts/manrope.woff2",
+  weight: "200 800",
+  display: "swap",
+});
 
-export const metadata = {
-  title: "Kesh | Payment Technology Partner",
+export const metadata: Metadata = {
+  title: "KESH Company Profile",
   description: "Empowering digital payments through technology and trust.",
   icons: {
-    icon: "https://res.cloudinary.com/doy2qixs5/image/upload/v1771388339/kesh/kesh-logo-circle_xptahn.png",
+    icon: { url: "/brand/kesh-logo-circle.png", type: "image/png", sizes: "400x400" },
+    apple: "/brand/kesh-logo-circle.png",
   },
 };
 
-
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className + " bg-light text-dark"}>
-        {children}
-      </body>
+    <html lang="id">
+      <body className={manrope.className}>{children}</body>
     </html>
   );
 }

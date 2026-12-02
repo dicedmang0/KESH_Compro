@@ -1,83 +1,56 @@
 "use client";
-import Image from "next/image";
-import { useState } from "react";
+
+import { useRef, useState } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
+import Brand from "./Brand";
+
+const links = [
+  { label: "Beranda", href: "#home" },
+  { label: "Tentang Kami", href: "#about" },
+  { label: "Layanan", href: "#services" },
+  { label: "Mengapa KESH", href: "#why" },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
-  const menus = [
-    { name: "Beranda", id: "home" },
-    { name: "Tentang Kami", id: "about" },
-    { name: "Layanan", id: "services" },
-    { name: "Mengapa KESH", id: "why" },
-    { name: "Kontak", id: "contact" },
-  ];
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    setOpen(false);
-  };
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
     <header
-      className="fixed top-0 left-0 w-full z-50 border-b border-[#F3F4F6] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-      style={{
-        background: "linear-gradient(90deg, #004833 0%, #FFFFFF 30%)",
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
       }}
     >
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between px-[20px] py-4 sm:px-6">
-        {/* Logo & Title */}
-        <div
-          className="flex items-center gap-3 cursor-pointer"
-          onClick={() => scrollTo("home")}
-        >
-          <Image
-            src="https://storage.googleapis.com/kesh-storage/logo/kesh-logo-transparent.png"
-            alt="KESH Logo"
-            width={32}
-            height={32}
-            className="object-contain"
-          />
-          <span className="text-white font-semibold hidden sm:inline">KESH Indonesia</span>
-        </div>
-
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex gap-8 text-[#1F2937] font-medium text-xs">
-          {menus.map((menu) => (
-            <button
-              key={menu.id}
-              onClick={() => scrollTo(menu.id)}
-              className="hover:text-[#004833] transition-colors"
-            >
-              {menu.name}
-            </button>
-          ))}
-        </nav>
-
-        {/* Mobile Menu Button */}
+      <div className="shell header-inner">
+        <Brand />
         <button
-          className="md:hidden text-gray-700"
+          className="menu-toggle"
+          type="button"
+          ref={toggle}
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-expanded={open}
+          aria-controls="site-navigation"
           onClick={() => setOpen(!open)}
         >
-          ☰
+          {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
+        <nav id="site-navigation" className="site-nav" data-open={open} aria-label="Navigasi utama">
+          <ul className="nav-links">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} onClick={() => setOpen(false)}>{label}</a>
+              </li>
+            ))}
+          </ul>
+          <a className="button button-dark nav-contact" href="#contact" onClick={() => setOpen(false)}>
+            Kontak
+          </a>
+        </nav>
       </div>
-
-      {/* Mobile Dropdown */}
-      {open && (
-        <div className="md:hidden bg-white shadow-md flex flex-col items-center py-3 gap-3">
-          {menus.map((menu) => (
-            <button
-              key={menu.id}
-              onClick={() => scrollTo(menu.id)}
-              className="text-gray-700 hover:text-[#004833]"
-            >
-              {menu.name}
-            </button>
-          ))}
-        </div>
-      )}
     </header>
   );
 }
