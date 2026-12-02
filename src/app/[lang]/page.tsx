@@ -20,7 +20,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         <AboutSection copy={copy} />
         <ServicesSection copy={copy.services} />
         <WhyKeshSection copy={copy.why} />
-        <ContactSection copy={copy.contact} lang={lang} />
+        <ContactSection copy={copy.contact} />
       </main>
       <Footer copy={copy} />
     </>
